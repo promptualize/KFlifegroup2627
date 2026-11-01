@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Life Group Kids November 1, 2026</title>
+<style>
+:root {
+  --navy:#1A3C5E; --gold:#C8923A; --green:#1A7A4A; --purple:#6B3FA0;
+  --rust:#B85C2A; --teal:#1A6B6B; --pink:#C2557A; --light:#EAF3FB;
+  --border:#E2E8F0; --muted:#6B7280; --ink:#1C1C1C; --cream:#FAF8F4;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:system-ui,sans-serif; background:var(--cream); color:var(--ink); }
+header { background:var(--navy); padding:18px 20px; border-bottom:4px solid var(--gold); }
+header .sub { font-size:11px; color:#8BAFD0; letter-spacing:.1em; text-transform:uppercase; margin-bottom:3px; }
+header h1 { font-family:Georgia,serif; font-size:20px; color:#fff; font-weight:700; margin-bottom:2px; }
+header .sermon { font-size:13px; color:#8BAFD0; }
+nav { background:#fff; border-bottom:1px solid var(--border); padding:10px 16px; display:flex; gap:8px; flex-wrap:wrap; position:sticky; top:0; z-index:100; }
+.tab { padding:8px 16px; border-radius:20px; border:1.5px solid var(--border); background:#fff; color:var(--muted); font-size:13px; font-weight:600; cursor:pointer; transition:all .2s; }
+.tab.active { background:var(--navy); border-color:var(--navy); color:#fff; }
+.wrap { max-width:760px; margin:0 auto; padding:20px 14px 60px; }
+.absent { background:#FEF9E7; border:1px solid #F0C040; border-radius:10px; padding:12px 16px; display:flex; gap:10px; align-items:flex-start; margin-bottom:16px; }
+.absent span { font-size:13px; color:#7D5A00; font-weight:600; }
+.info-badge { background:#EAF3FB; border:1px solid #2E6DA4; border-radius:10px; padding:12px 16px; display:flex; gap:10px; align-items:flex-start; margin-bottom:16px; }
+.info-badge span { font-size:13px; color:#1A3C5E; font-weight:600; }
+.schedule { display:flex; gap:6px; margin-bottom:20px; flex-wrap:wrap; }
+.sched-item { border-radius:8px; padding:6px 10px; flex:1 1 auto; min-width:80px; }
+.sched-item .st { font-size:10px; color:rgba(255,255,255,.75); font-weight:600; }
+.sched-item .sl { font-size:11px; color:#fff; font-weight:700; line-height:1.3; }
+.plan-block { background:#fff; border-radius:14px; border:1px solid var(--border); margin-bottom:14px; overflow:hidden; box-shadow:0 2px 8px rgba(26,60,94,.05); }
+.plan-head { padding:14px 18px; }
+.plan-head .pt { font-size:11px; color:rgba(255,255,255,.7); font-weight:600; }
+.plan-head .pl { font-family:Georgia,serif; font-size:17px; color:#fff; font-weight:700; }
+.plan-body { padding:16px 18px; }
+.item { display:flex; gap:10px; margin-bottom:8px; font-size:14px; line-height:1.7; }
+.item .dash { color:var(--gold); font-weight:700; flex-shrink:0; }
+.group-card { border-radius:10px; padding:14px; margin-bottom:10px; }
+.group-tag { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; padding:3px 10px; border-radius:20px; display:inline-block; margin-bottom:6px; }
+.group-zone { font-size:12px; color:var(--muted); margin-bottom:8px; }
+.rules-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px; }
+.rule-item { display:flex; gap:8px; margin-bottom:5px; font-size:13px; }
+.rule-num { font-weight:700; font-size:12px; flex-shrink:0; }
+.script-box { border-radius:8px; padding:12px 14px; margin-top:10px; }
+.script-label { font-size:11px; font-weight:700; text-transform:uppercase; margin-bottom:5px; }
+.script-text { font-size:14px; font-style:italic; line-height:1.7; }
+.q-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin-bottom:8px; color:var(--navy); }
+.q-item { display:flex; gap:10px; margin-bottom:7px; font-size:13px; line-height:1.6; }
+.q-num { font-weight:700; flex-shrink:0; color:var(--navy); }
+.video-box { background:#1A3C5E; border-radius:12px; padding:16px 18px; margin-bottom:14px; }
+.video-box .vt { font-family:Georgia,serif; font-size:16px; color:#fff; font-weight:700; margin-bottom:4px; }
+.video-box .vs { font-size:13px; color:#8BAFD0; margin-bottom:8px; }
+.video-box .vl { display:inline-block; background:var(--gold); color:#fff; font-size:12px; font-weight:700; padding:6px 16px; border-radius:20px; text-decoration:none; }
+.leader-header { border-radius:14px; padding:18px 20px; margin-bottom:16px; display:flex; align-items:center; gap:14px; }
+.leader-emoji { font-size:32px; }
+.leader-name { font-family:Georgia,serif; font-size:20px; color:#fff; font-weight:700; }
+.leader-role { font-size:13px; color:rgba(255,255,255,.8); }
+.lblock { border:1px solid var(--border); border-radius:12px; margin-bottom:10px; overflow:hidden; }
+.lblock-head { padding:12px 16px; display:flex; align-items:center; gap:10px; cursor:pointer; background:#fff; transition:background .2s; }
+.lblock-head:hover { background:var(--light); }
+.lblock-time { font-size:11px; font-weight:700; color:var(--muted); min-width:80px; }
+.lblock-title { flex:1; font-weight:700; color:var(--navy); font-size:14px; }
+.lblock-chev { color:var(--muted); font-size:16px; transition:transform .2s; }
+.lblock-body { display:none; padding:0 16px 16px; border-top:1px solid var(--border); }
+.lblock-body.open { display:block; }
+.assign-block { background:#fff; border-radius:12px; border:1px solid var(--border); overflow:hidden; margin-bottom:12px; box-shadow:0 2px 8px rgba(26,60,94,.05); }
+.assign-head { padding:10px 16px; }
+.assign-head-label { font-family:Georgia,serif; font-size:14px; color:#fff; font-weight:700; }
+.assign-row { padding:10px 14px; display:grid; grid-template-columns:55px 1fr 1fr; gap:8px; align-items:center; border-bottom:1px solid var(--border); }
+.assign-row:last-child { border-bottom:none; }
+.assign-group { font-size:11px; font-weight:700; text-transform:uppercase; }
+.assign-zone { font-size:13px; font-weight:600; color:var(--navy); }
+.assign-activity { font-size:12px; color:var(--ink); }
+.floor-wrap { background:#fff; border-radius:14px; border:1px solid var(--border); padding:14px; box-shadow:0 4px 24px rgba(26,60,94,.07); margin-bottom:20px; }
+.floor-grid { display:grid; grid-template-columns:58px 1fr; gap:8px; margin-bottom:8px; }
+.left-col { display:flex; flex-direction:column; gap:6px; }
+.stair-label { font-size:8px; color:var(--muted); font-weight:700; text-align:center; }
+.room-box { border-radius:8px; padding:8px 4px; text-align:center; cursor:pointer; transition:all .15s; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.main-room { border:2px solid var(--green); border-radius:12px; padding:10px; background:#F0FBF4; }
+.blob { border-radius:45% 50% 45% 50% / 50% 45% 55% 45%; padding:12px 6px; text-align:center; cursor:pointer; transition:all .15s; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.open-floor { border:2px dashed #CBD5E1; border-radius:10px; background:#F8FAFC; display:flex; align-items:center; justify-content:center; }
+.z3-wrap { border:2px solid #C0392B; border-radius:12px; padding:10px; background:#FEF2F2; }
+.bedrooms { border-top:2px dashed #CBD5E1; margin-top:8px; padding-top:8px; }
+.bedroom-label { font-size:8px; color:#C0392B; font-weight:700; text-transform:uppercase; margin-bottom:6px; }
+.bedroom-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:4px; }
+.bedroom-cell { border:1px solid #CBD5E1; border-radius:6px; padding:5px 2px; background:#F8FAFC; text-align:center; }
+.detail-panel { background:#fff; border-radius:12px; padding:16px; margin-bottom:16px; box-shadow:0 4px 16px rgba(26,60,94,.1); display:none; }
+.detail-panel.show { display:block; }
+.detail-head { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.close-btn { margin-top:10px; padding:6px 14px; border-radius:20px; border:1.5px solid var(--border); background:#fff; color:var(--muted); font-size:12px; font-weight:600; cursor:pointer; }
+.map-legend { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+.legend-item { display:flex; align-items:center; gap:5px; background:#fff; border:1px solid var(--border); border-radius:20px; padding:3px 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+    <a href="./index.html" style="display:flex;align-items:center;gap:6px;color:#8BAFD0;text-decoration:none;font-size:13px;font-weight:600">
+      <span style="font-size:16px">‹</span> All Sessions
+    </a>
+  </div>
+  <div class="sub">Life Group Kids</div>
+  <h1>Sunday November 1, 2026</h1>
+  <div class="sermon">Faith and Miracles: Lazarus</div>
+</header>
+
+<nav>
+  <button class="tab active" onclick="showView('full',this)">Full Plan</button>
+  <button class="tab" onclick="showView('parker',this)">Parker</button>
+  <button class="tab" onclick="showView('gentry',this)">Gentry</button>
+  <button class="tab" onclick="showView('map',this)">🗺 Zone Map</button>
+</nav>
+
+<div class="wrap">
+
+<!-- FULL PLAN -->
+<div id="view-full">
+
+  <div class="absent">⚠️ <span>Absent today: West, Walker, Wells, Woods (Ferguson) and Everly, Nora, Beau, Milly (Collins) and Caden, Curtis (Call). Smaller group: 8 kids total.</span></div>
+
+  <div class="info-badge">📺 <span>All kids watch Superbook together today. Parker stays with Littles. Gentry runs Middles and Bigs solo. No Kendall today.</span></div>
+
+  <div style="background:#fff;border-radius:14px;border:1px solid var(--border);padding:18px;margin-bottom:16px;box-shadow:0 2px 8px rgba(26,60,94,.05)">
+    <div style="font-family:Georgia,serif;font-size:16px;font-weight:700;color:#1A3C5E;margin-bottom:14px">Today's Roster</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#1A6B6B;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Littles</div>
+        <div style="font-size:11px;color:#6B7280;margin-bottom:2px;font-weight:600">Parker</div>
+        <div style="font-size:12px;color:#1C1C1C;line-height:1.7">Beckett, Benaiah</div>
+        <div style="font-size:12px;color:#9CA3AF;text-decoration:line-through;line-height:1.7">Woods</div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#6B3FA0;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Middles</div>
+        <div style="font-size:11px;color:#6B7280;margin-bottom:2px;font-weight:600">Gentry</div>
+        <div style="font-size:12px;color:#1C1C1C;line-height:1.7">Kenzie, Emmy, Adelaide</div>
+        <div style="font-size:12px;color:#9CA3AF;text-decoration:line-through;line-height:1.7">Everly, Nora, Wells, Curtis</div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#B85C2A;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Bigs</div>
+        <div style="font-size:11px;color:#6B7280;margin-bottom:2px;font-weight:600">Gentry</div>
+        <div style="font-size:12px;color:#1C1C1C;line-height:1.7">Quinton, Kai, Levi</div>
+        <div style="font-size:12px;color:#9CA3AF;text-decoration:line-through;line-height:1.7">West, Walker, Caden</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="schedule">
+    <div class="sched-item" style="background:#1A3C5E"><div class="st">3:00-3:10</div><div class="sl">Arrive</div></div>
+    <div class="sched-item" style="background:#6B3FA0"><div class="st">3:10-3:30</div><div class="sl">Icebreaker</div></div>
+    <div class="sched-item" style="background:#1A7A4A"><div class="st">3:30-4:00</div><div class="sl">Video</div></div>
+    <div class="sched-item" style="background:#C8923A"><div class="st">4:00-4:15</div><div class="sl">Snack</div></div>
+    <div class="sched-item" style="background:#B85C2A"><div class="st">4:15-4:35</div><div class="sl">Discussion</div></div>
+    <div class="sched-item" style="background:#1A6B6B"><div class="st">4:35-5:00</div><div class="sl">Free Time</div></div>
+  </div>
+
+  <!-- ARRIVE -->
+  <div class="plan-block">
+    <div class="plan-head" style="background:#1A3C5E">
+      <div class="pt">3:00 to 3:10</div><div class="pl">Arrival and Settle</div>
+    </div>
+    <div class="plan-body">
+      <div class="item"><span class="dash">-</span>Calm music on. Leaders in position before kids arrive.</div>
+      <div class="item"><span class="dash">-</span>Parker takes Littles to Little Zone 2. Gentry receives Middles and Bigs in Zones 1 and 2.</div>
+      <div class="item"><span class="dash">-</span>Give everyone 10 minutes to settle, drop bags, find a spot.</div>
+      <div class="item"><span class="dash">-</span>Say the 4 Rules before icebreaker starts.</div>
+      <div style="margin-top:10px">
+        <div class="rules-label" style="color:#1A3C5E">The 4 Rules</div>
+        <div class="rule-item"><span class="rule-num" style="color:#1A3C5E">1.</span>Hands and feet to yourself</div>
+        <div class="rule-item"><span class="rule-num" style="color:#1A3C5E">2.</span>Listen the first time</div>
+        <div class="rule-item"><span class="rule-num" style="color:#1A3C5E">3.</span>Stay in your zone</div>
+        <div class="rule-item"><span class="rule-num" style="color:#1A3C5E">4.</span>Respect leaders and each other</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ICEBREAKER -->
+  <div class="plan-block">
+    <div class="plan-head" style="background:#6B3FA0">
+      <div class="pt">3:10 to 3:30</div><div class="pl">Icebreaker</div>
+    </div>
+    <div class="plan-body">
+      <div class="group-card" style="background:#6B3FA008;border:1px solid #6B3FA030;margin-bottom:10px">
+        <span class="group-tag" style="background:#6B3FA018;color:#6B3FA0">Middles + Bigs</span>
+        <div class="group-zone">Gentry: Zones 1 and 2 (main room)</div>
+        <div class="item"><span class="dash" style="color:#6B3FA0">-</span>Small group today. Sit everyone in a circle.</div>
+        <div class="item"><span class="dash" style="color:#6B3FA0">-</span>Go around. Everyone answers one question before moving to the next. You go first.</div>
+        <div style="margin-top:10px">
+          <div class="q-label">Icebreaker Questions:</div>
+          <div class="q-item"><span class="q-num">1.</span>Has anyone close to you ever been really sick? What was that like?</div>
+          <div class="q-item"><span class="q-num">2.</span>Have you ever prayed for something and felt like God was not answering? How did that feel?</div>
+          <div class="q-item"><span class="q-num">3.</span>Do you think Jesus can do anything? Is there anything that would be too hard for him?</div>
+        </div>
+        <div class="script-box" style="background:#FFF8EE;border:1px solid #C8923A;margin-top:10px">
+          <div class="script-label" style="color:#C8923A">Transition to video:</div>
+          <div class="script-text">Alright. We are going to watch something today about a man named Lazarus. He was one of Jesus's best friends. And he died. His family had already buried him. And Jesus showed up four days late. What happened next is one of the most unbelievable things Jesus ever did. Let's watch.</div>
+        </div>
+      </div>
+      <div class="group-card" style="background:#1A6B6B08;border:1px solid #1A6B6B30">
+        <span class="group-tag" style="background:#1A6B6B18;color:#1A6B6B">Littles</span>
+        <div class="group-zone">Parker: Little Zone 2</div>
+        <div class="item"><span class="dash" style="color:#1A6B6B">-</span>Open play, books, soft toys. Keep it calm and cozy.</div>
+        <div class="item"><span class="dash" style="color:#1A6B6B">-</span>Simple prompts: Good sharing! Kind hands!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO -->
+  <div class="plan-block">
+    <div class="plan-head" style="background:#1A7A4A">
+      <div class="pt">3:30 to 4:00</div><div class="pl">Video Time</div>
+    </div>
+    <div class="plan-body">
+      <div class="info-badge" style="margin-bottom:12px">📺 <span>All groups watch the same video together today. Parker brings Littles to join Middles and Bigs in the main room.</span></div>
+      <div class="video-box">
+        <div class="vt">Lazarus</div>
+        <div class="vs">Superbook Season 3 Episode 10 · 26 minutes · Free on YouTube</div>
+        <a class="vl" href="https://youtu.be/0BWP8bzC4-M" target="_blank">▶ Open Video</a>
+      </div>
+      <div class="item"><span class="dash">-</span>Get everyone settled and seated before pressing play. All 8 kids in the main room.</div>
+      <div class="item"><span class="dash">-</span>No talking during the video. Pause and reset if needed.</div>
+      <div class="item"><span class="dash">-</span>26 minutes. Finishes right around 4:00 for snack.</div>
+      <div style="margin-top:10px;background:#EAF3FB;border-radius:8px;padding:10px 12px;">
+        <div style="font-size:11px;font-weight:700;color:#1A3C5E;text-transform:uppercase;margin-bottom:4px">What it covers</div>
+        <div style="font-size:13px;color:#1C1C1C;line-height:1.7">Chris and Joy travel back to Bethany where Jesus learns his close friend Lazarus has died. By the time Jesus arrives, Lazarus has been in the tomb four days. Mary and Martha are heartbroken. Jesus weeps with them. Then he commands Lazarus to come out of the tomb and he does. The message: Jesus has power over death itself, and nothing is too late or too far gone for him.</div>
+      </div>
+      <div style="margin-top:10px;background:#EAF3FB;border-radius:8px;padding:10px 12px;">
+        <div style="font-size:11px;font-weight:700;color:#1A3C5E;text-transform:uppercase;margin-bottom:4px">Key Verse</div>
+        <div style="font-size:13px;font-style:italic;color:#1C1C1C;line-height:1.7">"I am the resurrection and the life. Anyone who believes in me will live, even after dying." John 11:25</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SNACK -->
+  <div class="plan-block">
+    <div class="plan-head" style="background:#C8923A">
+      <div class="pt">4:00 to 4:15</div><div class="pl">Snack</div>
+    </div>
+    <div class="plan-body">
+      <div class="item"><span class="dash">-</span>All kids seated before anything is handed out.</div>
+      <div class="item"><span class="dash">-</span>Quiet voices. No one moves until the room is calm.</div>
+      <div class="item"><span class="dash">-</span>Small group today. Good time for natural conversation to start before discussion.</div>
+      <div class="script-box" style="background:#FFF8EE;border:1px solid #C8923A;margin-top:10px">
+        <div class="script-label" style="color:#C8923A">Script:</div>
+        <div class="script-text">Everyone find a seat. Quiet voices. We are not moving until everyone is calm.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISCUSSION -->
+  <div class="plan-block">
+    <div class="plan-head" style="background:#B85C2A">
+      <div class="pt">4:15 to 4:35</div><div class="pl">Video Discussion</div>
+    </div>
+    <div class="plan-body">
+      <div class="group-card" style="background:#B85C2A08;border:1px solid #B85C2A30;margin-bottom:10px">
+        <span class="group-tag" style="background:#B85C2A18;color:#B85C2A">Middles + Bigs</span>
+        <div class="group-zone">Gentry: Zones 1 and 2</div>
+        <div class="item"><span class="dash" style="color:#B85C2A">-</span>Gather back in the circle. Same setup as icebreaker.</div>
+        <div class="item"><span class="dash" style="color:#B85C2A">-</span>Small group today. Let the conversation breathe. Do not rush through every question.</div>
+        <div style="margin-top:10px">
+          <div class="q-label">Discussion Questions:</div>
+          <div class="q-item"><span class="q-num">1.</span>Jesus knew Lazarus was going to die and he waited two more days before going. Why do you think he did that?</div>
+          <div class="q-item"><span class="q-num">2.</span>The Bible says Jesus wept. He knew he was about to raise Lazarus. So why do you think he still cried?</div>
+          <div class="q-item"><span class="q-num">3.</span>Martha said if Jesus had come sooner, Lazarus would not have died. Have you ever felt like God showed up too late? What happened?</div>
+          <div class="q-item"><span class="q-num">4.</span>Lazarus had been dead four days. Is there anything in your life that feels too far gone for God to fix?</div>
+          <div class="q-item"><span class="q-num">5.</span>Jesus said he is the resurrection and the life. What do you think that actually means for your life right now, not just when you die?</div>
+        </div>
+        <div class="script-box" style="background:#EAF3FB;border:1px solid #1A3C5E;margin-top:12px">
+          <div class="script-label" style="color:#1A3C5E">Key verse to close with:</div>
+          <div class="script-text">"I am the resurrection and the life. Anyone who believes in me will live, even after dying." John 11:25</div>
+        </div>
+        <div class="script-box" style="background:#FFF8EE;border:1px solid #C8923A;margin-top:10px">
+          <div class="script-label" style="color:#C8923A">Closing prayer:</div>
+          <div class="script-text">God, thank you that nothing is too far gone for you. Lazarus was four days dead and you called him out of the tomb anyway. Help us believe that you can do that in our lives too. In the places that feel hopeless. In the things we think are already over. You are the resurrection and the life. Amen.</div>
+        </div>
+      </div>
+      <div class="group-card" style="background:#1A6B6B08;border:1px solid #1A6B6B30">
+        <span class="group-tag" style="background:#1A6B6B18;color:#1A6B6B">Littles</span>
+        <div class="group-zone">Parker: Zone 1 or Little Zone 2</div>
+        <div class="item"><span class="dash" style="color:#1A6B6B">-</span>Coloring pages, board books, calm play.</div>
+        <div class="item"><span class="dash" style="color:#1A6B6B">-</span>Simple follow-up: Jesus did something amazing today. What was it? Jesus loves us so much.</div>
+        <div class="item"><span class="dash" style="color:#1A6B6B">-</span>Keep it quiet while Gentry wraps up discussion.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FREE TIME -->
+  <div class="plan-block">
+    <div class="plan-head" style="background:#1A6B6B">
+      <div class="pt">4:35 to 5:00</div><div class="pl">Free Time: All Inside</div>
+    </div>
+    <div class="plan-body">
+      <div class="item"><span class="dash">-</span>Kids choose their own activity. All inside today.</div>
+      <div class="item"><span class="dash">-</span>Zone 1 open space. Switch Sports on the TV at your discretion. If it causes issues, it goes off.</div>
+      <div class="item"><span class="dash">-</span>Zone 2 Uno and Go Fish at the table. Ping pong practice board two at a time, stays against the wall.</div>
+      <div class="item"><span class="dash">-</span>Little Zone 1 and 2 open for Littles. Parker stays present.</div>
+      <div class="item"><span class="dash">-</span>Leaders stay present. The 4 Rules still apply.</div>
+      <div class="item"><span class="dash">-</span>Clean up at 4:55. Nobody leaves until zones are tidy.</div>
+      <div class="script-box" style="background:#FFF8EE;border:1px solid #C8923A;margin-top:10px">
+        <div class="script-label" style="color:#C8923A">Clean up script:</div>
+        <div class="script-text">Nobody leaves until your zone is clean. Chairs in, materials put away, quick floor check.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PARKER -->
+<div id="view-parker" style="display:none">
+  <div class="leader-header" style="background:#1A6B6B">
+    <div class="leader-emoji">🧸</div>
+    <div><div class="leader-name">Parker</div><div class="leader-role">Littles Leader: November 1, 2026</div></div>
+  </div>
+  <div class="absent">⚠️ <span>Out today: Woods (Ferguson). Just Beckett and Benaiah.</span></div>
+  <div class="info-badge">📺 <span>Gentry has Middles and Bigs solo today. No Kendall. All kids watch the same video together this week.</span></div>
+  <div style="background:#fff;border-radius:12px;border:1px solid var(--border);padding:16px;margin-bottom:16px">
+    <div style="font-size:11px;font-weight:700;color:#1A3C5E;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px">Your Roster</div>
+    <div style="font-size:11px;font-weight:700;color:#1A6B6B;margin-bottom:4px">Littles</div>
+    <div style="font-size:13px;color:#1C1C1C">Beckett, Benaiah</div>
+    <div style="font-size:13px;color:#9CA3AF;text-decoration:line-through;margin-top:2px">Woods</div>
+  </div>
+  <div id="parker-blocks"></div>
+</div>
+
+<!-- GENTRY -->
+<div id="view-gentry" style="display:none">
+  <div class="leader-header" style="background:#6B3FA0">
+    <div class="leader-emoji">🎯</div>
+    <div><div class="leader-name">Gentry</div><div class="leader-role">Middles + Bigs: November 1, 2026</div></div>
+  </div>
+  <div class="absent">⚠️ <span>Out today: Everly, Nora, Wells (Collins/Ferguson) and Caden, Curtis (Call). Present: Kenzie, Emmy, Adelaide (Middles) and Quinton, Kai, Levi (Bigs).</span></div>
+  <div class="info-badge">📺 <span>Running Middles and Bigs solo today. No Kendall. Small group of 6 kids. All watching the same video together this week.</span></div>
+  <div style="background:#fff;border-radius:12px;border:1px solid var(--border);padding:16px;margin-bottom:16px">
+    <div style="font-size:11px;font-weight:700;color:#1A3C5E;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Your Roster</div>
+    <div style="font-size:11px;font-weight:700;color:#6B3FA0;margin-bottom:4px">Middles</div>
+    <div style="font-size:13px;color:#1C1C1C;line-height:1.7">Kenzie, Emmy, Adelaide</div>
+    <div style="font-size:13px;color:#9CA3AF;text-decoration:line-through;margin-top:2px;margin-bottom:8px">Everly, Nora, Wells, Curtis</div>
+    <div style="font-size:11px;font-weight:700;color:#B85C2A;margin-bottom:4px">Bigs</div>
+    <div style="font-size:13px;color:#1C1C1C;line-height:1.7">Quinton, Kai, Levi</div>
+    <div style="font-size:13px;color:#9CA3AF;text-decoration:line-through;margin-top:2px">West, Walker, Caden</div>
+  </div>
+  <div id="gentry-blocks"></div>
+</div>
+
+<!-- MAP -->
+<div id="view-map" style="display:none">
+  <div class="absent">⚠️ <span>Out today: West, Walker, Wells, Woods (Ferguson) and Everly, Nora, Beau, Milly (Collins) and Caden, Curtis (Call).</span></div>
+  <div class="info-badge">📺 <span>Fully inside today. Zone 3 is off limits.</span></div>
+
+  <div style="font-family:Georgia,serif;font-size:17px;color:#1A3C5E;font-weight:700;margin-bottom:12px">Today's Zone Assignments</div>
+
+  <div class="assign-block">
+    <div class="assign-head" style="background:#6B3FA0"><div class="assign-head-label">3:10 to 3:30: Icebreaker</div></div>
+    <div class="assign-row"><div class="assign-group" style="color:#6B3FA0">Bigs</div><div class="assign-zone">Zones 1 + 2</div><div class="assign-activity">Circle with Gentry</div></div>
+    <div class="assign-row"><div class="assign-group" style="color:#6B3FA0">Middles</div><div class="assign-zone">Zones 1 + 2</div><div class="assign-activity">Circle with Gentry</div></div>
+    <div class="assign-row"><div class="assign-group" style="color:#6B3FA0">Littles</div><div class="assign-zone">Little Zone 2</div><div class="assign-activity">Open play with Parker</div></div>
+  </div>
+  <div class="assign-block">
+    <div class="assign-head" style="background:#1A7A4A"><div class="assign-head-label">3:30 to 4:00: Video</div></div>
+    <div class="assign-row"><div class="assign-group" style="color:#1A7A4A">All</div><div class="assign-zone">Zones 1 + 2</div><div class="assign-activity">Superbook: Lazarus (all together)</div></div>
+  </div>
+  <div class="assign-block">
+    <div class="assign-head" style="background:#B85C2A"><div class="assign-head-label">4:15 to 4:35: Discussion</div></div>
+    <div class="assign-row"><div class="assign-group" style="color:#B85C2A">Bigs</div><div class="assign-zone">Zones 1 + 2</div><div class="assign-activity">Discussion with Gentry</div></div>
+    <div class="assign-row"><div class="assign-group" style="color:#B85C2A">Middles</div><div class="assign-zone">Zones 1 + 2</div><div class="assign-activity">Discussion with Gentry</div></div>
+    <div class="assign-row"><div class="assign-group" style="color:#B85C2A">Littles</div><div class="assign-zone">Zone 1 or LZ2</div><div class="assign-activity">Coloring + books with Parker</div></div>
+  </div>
+  <div class="assign-block">
+    <div class="assign-head" style="background:#1A6B6B"><div class="assign-head-label">4:35 to 5:00: Free Time</div></div>
+    <div class="assign-row"><div class="assign-group" style="color:#1A6B6B">All</div><div class="assign-zone">Zones 1 + 2 + LZ1 + LZ2</div><div class="assign-activity">Free choice all inside</div></div>
+  </div>
+
+  <div style="font-family:Georgia,serif;font-size:17px;color:#1A3C5E;font-weight:700;margin:20px 0 12px">Floor Plan</div>
+  <div class="map-legend">
+    <div class="legend-item"><div style="width:7px;height:7px;border-radius:50%;background:#6B3FA0"></div><span style="font-size:11px;font-weight:600;color:#6B7280">Icebreaker</span></div>
+    <div class="legend-item"><div style="width:7px;height:7px;border-radius:50%;background:#1A7A4A"></div><span style="font-size:11px;font-weight:600;color:#6B7280">Video</span></div>
+    <div class="legend-item"><div style="width:7px;height:7px;border-radius:50%;background:#B85C2A"></div><span style="font-size:11px;font-weight:600;color:#6B7280">Discussion</span></div>
+    <div class="legend-item"><div style="width:7px;height:7px;border-radius:50%;background:#1A6B6B"></div><span style="font-size:11px;font-weight:600;color:#6B7280">Free Time</span></div>
+    <div class="legend-item"><div style="width:7px;height:7px;border-radius:50%;background:#C0392B"></div><span style="font-size:11px;font-weight:600;color:#6B7280">Off Limits</span></div>
+  </div>
+
+  <div class="floor-wrap">
+    <div class="floor-grid">
+      <div class="left-col">
+        <div class="stair-label">⬆ T</div>
+        <div class="room-box" style="background:#F8FAFC;border:2px solid #CBD5E1;min-height:140px" onclick="showDetail('theater')">
+          <div style="font-size:15px">🎬</div>
+          <div style="font-size:9px;font-weight:800;color:#94A3B8;text-transform:uppercase;margin-top:3px">Theater</div>
+          <div style="font-size:7px;color:#C0392B;font-weight:700;margin-top:2px">OFF LIMITS</div>
+        </div>
+        <div class="room-box" style="background:#F8FAFC;border:2px solid #CBD5E1;min-height:120px" onclick="showDetail('hvac')">
+          <div style="font-size:15px">⚙️</div>
+          <div style="font-size:9px;font-weight:800;color:#94A3B8;text-transform:uppercase;margin-top:3px">HVAC</div>
+          <div style="font-size:7px;color:#C0392B;font-weight:700;margin-top:2px">OFF LIMITS</div>
+        </div>
+        <div class="stair-label">⬇ B</div>
+      </div>
+      <div class="main-room">
+        <div style="font-size:9px;font-weight:800;color:#1A7A4A;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">🏠 Main Room 20 x 40 ft</div>
+        <div class="blob" style="border:2px solid #B85C2A70;background:#B85C2A08;margin-bottom:8px;min-height:80px;border-radius:45% 50% 45% 50%" onclick="showDetail('z1')">
+          <div style="font-size:18px">🛋️</div>
+          <div style="font-size:10px;font-weight:800;color:#B85C2A;text-transform:uppercase;margin-top:4px">Zone 1: Couch Area</div>
+          <div style="display:flex;gap:3px;margin-top:5px;justify-content:center">
+            <div style="width:8px;height:8px;border-radius:50%;background:#6B3FA0"></div>
+            <div style="width:8px;height:8px;border-radius:50%;background:#1A7A4A"></div>
+            <div style="width:8px;height:8px;border-radius:50%;background:#B85C2A"></div>
+            <div style="width:8px;height:8px;border-radius:50%;background:#1A6B6B"></div>
+          </div>
+        </div>
+        <div style="background:#F0F9FF;border:1.5px dashed #38BDF8;border-radius:8px;padding:6px 8px;margin-bottom:8px;display:inline-flex;align-items:center;gap:6px">
+          <span style="font-size:12px">🏓</span>
+          <div>
+            <div style="font-size:8px;font-weight:800;color:#0369A1;text-transform:uppercase">Ping Pong Board</div>
+            <div style="font-size:7px;color:#0369A1">Left wall · 2 at a time · free time only</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:auto 1fr 28px;gap:6px;align-items:stretch;margin-bottom:4px">
+          <div onclick="showDetail('lz2')" style="cursor:pointer;background:#FDF2F8;border:2px solid #C2557A40;border-radius:10px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:52px">
+            <div style="font-size:14px">🩷</div>
+            <div style="font-size:8px;font-weight:800;color:#C2557A;text-transform:uppercase;margin-top:3px">LZ2</div>
+            <div style="font-size:7px;color:#C2557A">Pink Room</div>
+          </div>
+          <div class="blob" style="border:2px solid #6B3FA070;background:#6B3FA008" onclick="showDetail('z2')">
+            <div style="font-size:16px">🎮</div>
+            <div style="font-size:10px;font-weight:800;color:#6B3FA0;text-transform:uppercase;margin-top:4px">Zone 2: Table</div>
+            <div style="display:flex;gap:3px;margin-top:4px;justify-content:center">
+              <div style="width:8px;height:8px;border-radius:50%;background:#6B3FA0"></div>
+              <div style="width:8px;height:8px;border-radius:50%;background:#1A7A4A"></div>
+              <div style="width:8px;height:8px;border-radius:50%;background:#B85C2A"></div>
+              <div style="width:8px;height:8px;border-radius:50%;background:#1A6B6B"></div>
+            </div>
+          </div>
+          <div onclick="showDetail('gym')" style="cursor:pointer;background:#FEF2F2;border:2px solid #C0392B40;border-radius:8px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:center">
+            <div style="font-size:11px">🏋️</div>
+            <div style="font-size:7px;font-weight:800;color:#C0392B;text-transform:uppercase;margin-top:2px">Gym</div>
+            <div style="font-size:6px;color:#C0392B">OFF</div>
+          </div>
+        </div>
+        <div onclick="showDetail('lz1')" style="cursor:pointer;background:#F0FBF4;border:1.5px solid #1A6B6B40;border-radius:10px;padding:8px;display:flex;align-items:center;gap:8px;margin-bottom:4px">
+          <span style="font-size:14px">🧸</span>
+          <div>
+            <div style="font-size:9px;font-weight:800;color:#1A6B6B;text-transform:uppercase">Little Zone 1: Open Floor</div>
+            <div style="font-size:8px;color:#1A6B6B">Discussion + Free time</div>
+          </div>
+        </div>
+        <div class="z3-wrap" onclick="showDetail('z3')" style="cursor:pointer">
+          <div style="font-size:9px;font-weight:800;color:#C0392B;text-transform:uppercase;margin-bottom:4px">🚫 Zone 3: Off Limits (Homeschool Room)</div>
+          <div style="font-size:8px;color:#C0392B">No kids in this space. Sliding glass door to backyard also off limits.</div>
+          <div class="bedrooms">
+            <div class="bedroom-label">Bedrooms: Upstairs hallway off limits</div>
+            <div class="bedroom-grid">
+              <div class="bedroom-cell"><div style="font-size:8px;font-weight:700;color:#94A3B8">Bed 1</div></div>
+              <div class="bedroom-cell"><div style="font-size:8px;font-weight:700;color:#94A3B8">Bed 2</div></div>
+              <div class="bedroom-cell"><div style="font-size:8px;font-weight:700;color:#94A3B8">Bed 3</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-panel" id="detail-panel">
+    <div class="detail-head">
+      <div style="font-size:28px" id="d-emoji"></div>
+      <div>
+        <div style="font-family:Georgia,serif;font-size:16px;font-weight:700;color:#1A3C5E" id="d-name"></div>
+        <div style="font-size:12px;color:#6B7280" id="d-sub"></div>
+      </div>
+    </div>
+    <div style="font-size:13px;color:#1C1C1C;line-height:1.7;margin-bottom:10px" id="d-note"></div>
+    <div id="d-offlabel" style="display:none;background:#FEF2F2;border:1px solid #C0392B40;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;color:#C0392B;margin-bottom:10px">🚫 OFF LIMITS: No kids in this space</div>
+    <div id="d-blocks"></div>
+    <button class="close-btn" onclick="closeDetail()">Close</button>
+  </div>
+</div>
+
+</div><!-- /.wrap -->
+
+<script>
+const ZONE_INFO={
+  z1:{label:"Zone 1: Couch Area",emoji:"🛋️",sub:"Main room left side: couch, rug, TV wall",note:"Bigs and Middles use Zone 1 for icebreaker, video, and discussion. All kids gather here for the video this week. Littles can use Zone 1 open space during free time.",offLimits:false,blocks:[]},
+  z2:{label:"Zone 2: Table Area",emoji:"🎮",sub:"Main room right side: big table and chairs",note:"Zone 2 is the table and seating area. Used for icebreaker and discussion. Uno and Go Fish available here during free time.",offLimits:false,blocks:[]},
+  lz1:{label:"Little Zone 1",emoji:"🧸",sub:"Small table + shelving: Littles area",note:"Small white table and chairs, cube storage units with toys. Littles use this during discussion and free time.",offLimits:false,blocks:[]},
+  lz2:{label:"Little Zone 2",emoji:"🩷",sub:"Under-stairs pink room at stair landing",note:"Pink checkered walls, book shelves, cozy floor, pretend play. Parker keeps Littles here during icebreaker. Also available during free time.",offLimits:false,blocks:[]},
+  z3:{label:"Zone 3",emoji:"🚫",sub:"Homeschool room: OFF LIMITS",note:"Zone 3 is now the homeschool room. No kids allowed in this space. The sliding glass door to the backyard is also off limits today since we are fully inside.",offLimits:true,blocks:[]},
+  gym:{label:"Gym",emoji:"🚫",sub:"Pass-through only: off limits",note:"Weights, treadmill, equipment. Kids do not go in here.",offLimits:true,blocks:[]},
+  theater:{label:"Theater",emoji:"🎬",sub:"Walled column: off limits",note:"Theater room behind the left wall. Not part of the program.",offLimits:true,blocks:[]},
+  hvac:{label:"HVAC",emoji:"⚙️",sub:"Utility room: off limits",note:"Utility room. Not part of the program.",offLimits:true,blocks:[]},
+};
+
+function showDetail(id){
+  const z=ZONE_INFO[id]; if(!z)return;
+  document.getElementById('d-emoji').textContent=z.emoji;
+  document.getElementById('d-name').textContent=z.label;
+  document.getElementById('d-sub').textContent=z.sub;
+  document.getElementById('d-note').textContent=z.note;
+  document.getElementById('d-offlabel').style.display=z.offLimits?'block':'none';
+  document.getElementById('d-blocks').innerHTML='';
+  const p=document.getElementById('detail-panel');
+  p.classList.add('show');
+  p.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function closeDetail(){document.getElementById('detail-panel').classList.remove('show');}
+
+const LEADER_BLOCKS={
+  parker:[
+    {time:"3:00-3:10",title:"Arrival",items:["Be in Little Zone 2 before kids arrive.","Calm and quiet. No running."]},
+    {time:"3:10-3:30",title:"Icebreaker: Little Zone 2",items:["Open play in Little Zone 2 while Gentry does icebreaker with Middles and Bigs.","Simple prompts: Can you share that? Good job being kind!","Keep it calm and contained."]},
+    {time:"3:30-4:00",title:"Video Time: Main Room",items:["Bring Littles to join the main room for the video. All kids watch together today.","Get them settled and seated before pressing play.","Stay right with them. Redirect quietly if needed."],videoUrl:"https://youtu.be/0BWP8bzC4-M",videoLabel:"Superbook: Lazarus (Season 3, Episode 10)"},
+    {time:"4:00-4:15",title:"Snack",items:["Get Littles seated before anything is handed out.","Quiet voices."],script:"Everyone find a seat. Quiet voices. We are not moving until everyone is calm."},
+    {time:"4:15-4:35",title:"Littles Wind-Down",items:["Gentry has Middles and Bigs in discussion. You have free time with Littles.","Coloring pages, board books, calm play in Zone 1 or Little Zone 2.","Simple follow-up: Jesus did something amazing today! He woke Lazarus up. Jesus loves us and he is so powerful.","Keep it quiet while discussion wraps up."]},
+    {time:"4:35-5:00",title:"Free Time",items:["Littles can use Zone 1 and Little Zone 2.","Stay with them at all times.","Clean up at 4:55."],script:"Nobody leaves until your zone is clean. Chairs in, materials put away, quick floor check."},
+  ],
+};
+
+function renderLeaderBlocks(id){
+  const blocks=LEADER_BLOCKS[id];
+  const container=document.getElementById(id+'-blocks');
+  if(!container||!blocks)return;
+  container.innerHTML=blocks.map((block,bi)=>{
+    const bid=id+'-block-'+bi;
+    return`<div class="lblock">
+      <div class="lblock-head" onclick="toggleBlock('${bid}')">
+        <div class="lblock-time">${block.time}</div>
+        <div class="lblock-title">${block.title}</div>
+        <div class="lblock-chev" id="${bid}-chev">▾</div>
+      </div>
+      <div class="lblock-body" id="${bid}">
+        <div style="height:12px"></div>
+        ${(block.items||[]).map(i=>`<div class="item"><span class="dash" style="color:#C8923A">-</span>${i}</div>`).join('')}
+        ${block.rules?`<div style="margin-top:10px"><div class="rules-label" style="color:#1A3C5E">The 4 Rules</div>${block.rules.map((r,ri)=>`<div class="rule-item"><span class="rule-num" style="color:#1A3C5E">${ri+1}.</span>${r}</div>`).join('')}</div>`:''}
+        ${block.videoUrl?`<div style="margin-top:12px;background:#1A3C5E;border-radius:10px;padding:14px 16px"><div style="font-size:13px;color:#8BAFD0;margin-bottom:6px">${block.videoLabel}</div><a href="${block.videoUrl}" target="_blank" style="display:inline-block;background:#C8923A;color:#fff;font-size:13px;font-weight:700;padding:8px 18px;border-radius:20px;text-decoration:none">▶ Open Video</a></div>`:''}
+        ${block.questions?`<div style="margin-top:10px"><div class="q-label">Questions:</div>${block.questions.map((q,qi)=>`<div class="q-item"><span class="q-num">${qi+1}.</span>${q}</div>`).join('')}</div>`:''}
+        ${block.keyVerse?`<div style="margin-top:12px;background:#EAF3FB;border:1px solid #1A3C5E;border-radius:8px;padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#1A3C5E;text-transform:uppercase;margin-bottom:5px">Key Verse to close with:</div><div style="font-size:13px;font-style:italic;line-height:1.7">${block.keyVerse}</div></div>`:''}
+        ${block.prayer?`<div style="margin-top:10px;background:#EAF3FB;border:1px solid #1A3C5E;border-radius:8px;padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#1A3C5E;text-transform:uppercase;margin-bottom:5px">Closing Prayer:</div><div style="font-size:13px;font-style:italic;line-height:1.7">${block.prayer}</div></div>`:''}
+        ${block.script?`<div class="script-box" style="background:#FFF8EE;border:1px solid #C8923A;margin-top:10px"><div class="script-label" style="color:#C8923A">${block.scriptLabel||'Script:'}</div><div class="script-text">${block.script}</div></div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleBlock(id){
+  const body=document.getElementById(id);
+  const chev=document.getElementById(id+'-chev');
+  const isOpen=body.classList.contains('open');
+  body.classList.toggle('open');
+  if(chev)chev.style.transform=isOpen?'none':'rotate(180deg)';
+}
+
+const GENTRY_BLOCKS=[
+  {time:"3:00-3:10",title:"Arrival",items:["Be in the main room before kids arrive.","You have Middles and Bigs solo today. 6 kids total.","Get everyone settled and seated.","Say the 4 Rules before icebreaker starts."],rules:["Hands and feet to yourself","Listen the first time","Stay in your zone","Respect leaders and each other"]},
+  {time:"3:10-3:30",title:"Icebreaker: Zones 1 and 2",items:["Sit everyone in a circle. Small group today so this should feel easy.","You go first on each question to model it.","Go around the circle. Everyone answers before moving on."],questions:["Has anyone close to you ever been really sick? What was that like?","Have you ever prayed for something and felt like God was not answering? How did that feel?","Do you think Jesus can do anything? Is there anything that would be too hard for him?"],script:"Alright. We are going to watch something today about a man named Lazarus. He was one of Jesus's best friends. And he died. His family had already buried him. And Jesus showed up four days late. What happened next is one of the most unbelievable things Jesus ever did. Let's watch.",scriptLabel:"Transition to video:"},
+  {time:"3:30-4:00",title:"Video: Main Room",items:["Parker brings Littles out for this one. All 8 kids watch together.","Get everyone settled and seated before pressing play.","No talking during the video. Pause and reset if needed.","26 minutes. Finishes right around 4:00."],videoUrl:"https://youtu.be/0BWP8bzC4-M",videoLabel:"Superbook: Lazarus (Season 3, Episode 10)"},
+  {time:"4:00-4:15",title:"Snack",items:["All kids seated before anything is handed out.","Quiet voices. Wait until the room is calm."],script:"Everyone find a seat. Quiet voices. We are not moving until everyone is calm."},
+  {time:"4:15-4:35",title:"Discussion: Zones 1 and 2",items:["Parker takes Littles for wind-down. You have Middles and Bigs.","Gather back in the circle. Small group. Let it breathe.","Do not rush through every question."],questions:["Jesus knew Lazarus was going to die and he waited two more days before going. Why do you think he did that?","The Bible says Jesus wept. He knew he was about to raise Lazarus. So why do you think he still cried?","Martha said if Jesus had come sooner, Lazarus would not have died. Have you ever felt like God showed up too late? What happened?","Lazarus had been dead four days. Is there anything in your life that feels too far gone for God to fix?","Jesus said he is the resurrection and the life. What do you think that actually means for your life right now?"],keyVerse:"I am the resurrection and the life. Anyone who believes in me will live, even after dying. John 11:25",prayer:"God, thank you that nothing is too far gone for you. Lazarus was four days dead and you called him out of the tomb anyway. Help us believe that you can do that in our lives too. In the places that feel hopeless. In the things we think are already over. You are the resurrection and the life. Amen."},
+  {time:"4:35-5:00",title:"Free Time",items:["Kids choose their activity. All inside.","Zone 1 open space and TV at your discretion. Zone 2 Uno and Go Fish.","The 4 Rules still apply. Stay present.","Clean up at 4:55."],script:"Nobody leaves until your zone is clean. Chairs in, materials put away, quick floor check."},
+];
+
+function showView(id,btn){
+  document.querySelectorAll('[id^="view-"]').forEach(el=>el.style.display='none');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('view-'+id).style.display='block';
+  if(btn)btn.classList.add('active');
+  if(id==='gentry'){
+    const container=document.getElementById('gentry-blocks');
+    if(container){
+      container.innerHTML=GENTRY_BLOCKS.map((block,bi)=>{
+        const bid='gentry-block-'+bi;
+        return`<div class="lblock">
+          <div class="lblock-head" onclick="toggleBlock('${bid}')">
+            <div class="lblock-time">${block.time}</div>
+            <div class="lblock-title">${block.title}</div>
+            <div class="lblock-chev" id="${bid}-chev">▾</div>
+          </div>
+          <div class="lblock-body" id="${bid}">
+            <div style="height:12px"></div>
+            ${(block.items||[]).map(i=>`<div class="item"><span class="dash" style="color:#C8923A">-</span>${i}</div>`).join('')}
+            ${block.rules?`<div style="margin-top:10px"><div class="rules-label" style="color:#1A3C5E">The 4 Rules</div>${block.rules.map((r,ri)=>`<div class="rule-item"><span class="rule-num" style="color:#1A3C5E">${ri+1}.</span>${r}</div>`).join('')}</div>`:''}
+            ${block.videoUrl?`<div style="margin-top:12px;background:#1A3C5E;border-radius:10px;padding:14px 16px"><div style="font-size:13px;color:#8BAFD0;margin-bottom:6px">${block.videoLabel}</div><a href="${block.videoUrl}" target="_blank" style="display:inline-block;background:#C8923A;color:#fff;font-size:13px;font-weight:700;padding:8px 18px;border-radius:20px;text-decoration:none">▶ Open Video</a></div>`:''}
+            ${block.questions?`<div style="margin-top:10px"><div class="q-label">Questions:</div>${block.questions.map((q,qi)=>`<div class="q-item"><span class="q-num">${qi+1}.</span>${q}</div>`).join('')}</div>`:''}
+            ${block.keyVerse?`<div style="margin-top:12px;background:#EAF3FB;border:1px solid #1A3C5E;border-radius:8px;padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#1A3C5E;text-transform:uppercase;margin-bottom:5px">Key Verse to close with:</div><div style="font-size:13px;font-style:italic;line-height:1.7">${block.keyVerse}</div></div>`:''}
+            ${block.prayer?`<div style="margin-top:10px;background:#EAF3FB;border:1px solid #1A3C5E;border-radius:8px;padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#1A3C5E;text-transform:uppercase;margin-bottom:5px">Closing Prayer:</div><div style="font-size:13px;font-style:italic;line-height:1.7">${block.prayer}</div></div>`:''}
+            ${block.script?`<div class="script-box" style="background:#FFF8EE;border:1px solid #C8923A;margin-top:10px"><div class="script-label" style="color:#C8923A">${block.scriptLabel||'Script:'}</div><div class="script-text">${block.script}</div></div>`:''}
+          </div>
+        </div>`;
+      }).join('');
+    }
+  }
+  if(id==='parker')renderLeaderBlocks(id);
+}
+</script>
+</body>
+</html>
