@@ -419,8 +419,7 @@ nav { background:#fff; border-bottom:1px solid var(--border); padding:10px 16px;
       </div>
       <div class="main-room">
         <div style="font-size:9px;font-weight:800;color:#1A7A4A;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">🏠 Main Room 20 x 40 ft</div>
-        <div class="arcade-label">🎮 Switch Sports available during free time only</div>
-        <div class="blob" style="border:2px solid #B85C2A70;background:#B85C2A08;margin-bottom:8px;min-height:100px;border-radius:45% 50% 45% 50%" onclick="showDetail('z1')">
+        <div class="blob" style="border:2px solid #B85C2A70;background:#B85C2A08;margin-bottom:8px;min-height:80px;border-radius:45% 50% 45% 50%" onclick="showDetail('z1')">
           <div style="font-size:18px">🛋️</div>
           <div style="font-size:10px;font-weight:800;color:#B85C2A;text-transform:uppercase;margin-top:4px">Little Zone 1</div>
           <div style="display:flex;gap:3px;margin-top:5px;justify-content:center">
@@ -430,28 +429,51 @@ nav { background:#fff; border-bottom:1px solid var(--border); padding:10px 16px;
             <div style="width:8px;height:8px;border-radius:50%;background:#1A6B6B"></div>
           </div>
         </div>
-        <div class="mr-mid" style="margin-bottom:8px">
-          <div class="blob" style="border:2px solid #1A6B6B70;background:#1A6B6B08;min-height:90px" onclick="showDetail('lz1')">
-            <div style="font-size:18px">🧸</div>
-            <div style="font-size:10px;font-weight:800;color:#1A6B6B;text-transform:uppercase;margin-top:4px">Zone 1</div>
-            <div style="display:flex;gap:3px;margin-top:5px;justify-content:center">
-              <div style="width:8px;height:8px;border-radius:50%;background:#1A6B6B"></div>
-            </div>
+        <div style="background:#F0F9FF;border:1.5px dashed #38BDF8;border-radius:8px;padding:6px 8px;margin-bottom:8px;display:inline-flex;align-items:center;gap:6px">
+          <span style="font-size:12px">🏓</span>
+          <div>
+            <div style="font-size:8px;font-weight:800;color:#0369A1;text-transform:uppercase">Ping Pong Board</div>
+            <div style="font-size:7px;color:#0369A1">Left wall 2 at a time free time only</div>
           </div>
-          <div class="open-floor" style="min-height:90px"><span style="font-size:9px;color:#CBD5E1;font-weight:700;text-transform:uppercase">open floor</span></div>
         </div>
-        <div class="mr-mid">
-          <div class="blob" style="border:2px solid #6B3FA070;background:#6B3FA008;min-height:90px" onclick="showDetail('z2')">
-            <div style="font-size:18px">🪑</div>
-            <div style="font-size:10px;font-weight:800;color:#6B3FA0;text-transform:uppercase;margin-top:4px">Zone 2</div>
-            <div style="display:flex;gap:3px;margin-top:5px;justify-content:center">
-              <div style="width:8px;height:8px;border-radius:50%;background:#6B3FA0"></div>
-              <div style="width:8px;height:8px;border-radius:50%;background:#1A7A4A"></div>
-              <div style="width:8px;height:8px;border-radius:50%;background:#B85C2A"></div>
-              <div style="width:8px;height:8px;border-radius:50%;background:#1A6B6B"></div>
+        <div style="display:grid;grid-template-columns:auto 1fr 28px;gap:6px;align-items:stretch;margin-bottom:4px">
+          <!-- Left wall: Zone 1 on top, Zone 2 below -->
+          <div style="display:flex;flex-direction:column;gap:6px;width:90px">
+            <div class="blob" style="border:2px solid #1A6B6B70;background:#1A6B6B08;flex:1;min-height:90px" onclick="showDetail('lz1')">
+              <div style="font-size:16px">🧸</div>
+              <div style="font-size:9px;font-weight:800;color:#1A6B6B;text-transform:uppercase;margin-top:3px">Zone 1</div>
+              <div style="display:flex;gap:3px;margin-top:4px;justify-content:center">
+                <div style="width:7px;height:7px;border-radius:50%;background:#1A6B6B"></div>
+              </div>
+            </div>
+            <div class="blob" style="border:2px solid #6B3FA070;background:#6B3FA008;flex:1;min-height:90px" onclick="showDetail('z2')">
+              <div style="font-size:16px">🪑</div>
+              <div style="font-size:9px;font-weight:800;color:#6B3FA0;text-transform:uppercase;margin-top:3px">Zone 2</div>
+              <div style="display:flex;gap:3px;margin-top:4px;justify-content:center">
+                <div style="width:7px;height:7px;border-radius:50%;background:#6B3FA0"></div>
+                <div style="width:7px;height:7px;border-radius:50%;background:#1A7A4A"></div>
+                <div style="width:7px;height:7px;border-radius:50%;background:#B85C2A"></div>
+                <div style="width:7px;height:7px;border-radius:50%;background:#1A6B6B"></div>
+              </div>
             </div>
           </div>
-          <div class="open-floor" style="min-height:90px"><span style="font-size:9px;color:#CBD5E1;font-weight:700;text-transform:uppercase">open floor</span></div>
+          <!-- Middle: open floor -->
+          <div class="open-floor">
+            <span style="font-size:9px;color:#CBD5E1;font-weight:700;text-transform:uppercase">open floor</span>
+          </div>
+          <!-- Right wall slivers -->
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <div style="background:#FFF8EE;border:1.5px dashed #C8923A;border-radius:8px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px">
+              <span style="font-size:9px">📺</span>
+              <div style="font-size:5px;font-weight:800;color:#C8923A;text-transform:uppercase;writing-mode:vertical-rl">TV+Switch</div>
+            </div>
+            <div style="flex:1"></div>
+            <div style="background:#F8FAFC;border:1.5px dashed #CBD5E1;border-radius:8px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px">
+              <span style="font-size:9px">🎮</span>
+              <div style="font-size:5px;font-weight:800;color:#94A3B8;text-transform:uppercase;writing-mode:vertical-rl">Game Closet</div>
+            </div>
+            <div style="flex:1"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -513,9 +535,9 @@ nav { background:#fff; border-bottom:1px solid var(--border); padding:10px 16px;
 
 <script>
 const ZONE_INFO = {
-  z1:{label:"Little Zone 1",emoji:"🛋️",sub:"Couch + TV — top of main room",note:"Couch area with TV. Switch Sports available during free time only at Kendall's discretion. Middles and Bigs use this all session — icebreaker, video, discussion, and free time.",offLimits:false,blocks:[]},
+  z1:{label:"Little Zone 1",emoji:"🛋️",sub:"Couch + TV top of main room",note:"Couch area with TV. Switch Sports available during free time only at the leader's discretion. Middles and Bigs use this all session icebreaker, video, discussion, and free time.",offLimits:false,blocks:[]},
   z2:{label:"Zone 2",emoji:"🪑",sub:"Couch + round table bottom left of main room",note:"Dark sectional couch and round wood table. Primary gathering spot for Middles and Bigs today circle up here for icebreaker and discussion. Video watching happens across Zones 1 and 2.",offLimits:false,blocks:[]},
-  lz1:{label:"Zone 1",emoji:"🧸",sub:"Small table + shelving — Littles area",note:"Small white table and chairs, cube storage units with toys. Littles use this during discussion and free time.",offLimits:false,blocks:[]},
+  lz1:{label:"Zone 1",emoji:"🧸",sub:"Small table + shelving Littles area",note:"Small white table and chairs, cube storage units with toys. Littles use this during discussion and free time.",offLimits:false,blocks:[]},
   lz2:{label:"Little Zone 2",emoji:"🩷",sub:"Under-stairs pink room at stair landing",note:"Pink checkered walls, book shelves, cozy floor, pretend play. Parker keeps Littles here during icebreaker and video. Also available during free time.",offLimits:false,blocks:[]},
   z3:{label:"Zone 3",emoji:"🚫",sub:"Homeschool room OFF LIMITS",note:"Zone 3 is now the homeschool room. No kids allowed in this space. The sliding glass door to the backyard is also off limits today since we are fully inside.",offLimits:true,blocks:[]},
   gym:{label:"Gym",emoji:"🚫",sub:"Pass-through only off limits",note:"Weights, treadmill, equipment. Kids do not go in here.",offLimits:true,blocks:[]},
